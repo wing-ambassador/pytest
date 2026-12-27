@@ -4,7 +4,7 @@ import pytest
 def to_upper(text):
     return text.upper()
 
-@py_test.mark.parametrize("text, result", [
+@pytest.mark.parametrize("text, result", [
     ('hello', 'HELLO'),
     ('python', 'PYTHON'),
     ('a', 'A')
