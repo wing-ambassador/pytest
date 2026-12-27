@@ -1,4 +1,4 @@
-import py_test
+import pytest
 
 # 1
 def to_upper(text):
@@ -20,7 +20,7 @@ def is_positive(num):
     else:
         return False
 
-@py_test.mark.parametrize("num, result", [
+@pytest.mark.parametrize("num, result", [
     (5,True),
     (0,False),
     (-3,False)
@@ -36,7 +36,7 @@ def get_sum(numbers):
         total = total + num
     return total
 
-@py_test.mark.parametrize("numbers, result", [
+@pytest.mark.parametrize("numbers, result", [
     ([1,2,3], 6),
     ([10,20], 30),
     ([], 0),
@@ -53,7 +53,7 @@ def get_value(my_dict, key):
     else:
         return 'Нет ключа'
 
-@py_test.mark.parametrize("my_dict, key, result", [
+@pytest.mark.parametrize("my_dict, key, result", [
     ({'name': 'Ivan'}, 'name', 'Ivan'),
     ({'name': 'Ivan'}, 'age', 'Нет ключа'),
     ({'a': 1, 'b': 2}, 'b', 2)
@@ -66,7 +66,7 @@ def test_get_value(my_dict, key, result):
 def multiply(a, b):
     return a * b
 
-@py_test.mark.parametrize("a, b, result", [
+@pytest.mark.parametrize("a, b, result", [
     (2,3,6),
     (5,5,25),
     (0,10,0),
@@ -80,7 +80,7 @@ def test_multiply(a, b, result):
 def square(num):
     return num * num
 
-@py_test.mark.parametrize("num, result", [
+@pytest.mark.parametrize("num, result", [
     (2,4),
     (0,0),
     (-3,9),
@@ -94,7 +94,7 @@ def test_square(num, result):
 def get_greeting(name):
     return f'Hello, {name}!'
 
-@py_test.mark.parametrize("name, result", [
+@pytest.mark.parametrize("name, result", [
     ('Ivan', 'Hello, Ivan!'),
     ('Anna', 'Hello, Anna!'),
     ('Oleg', 'Hello, Oleg!')
@@ -110,7 +110,7 @@ def is_even(num):
     else:
         return False
 
-@py_test.mark.parametrize("num, result", [
+@pytest.mark.parametrize("num, result", [
     (2,True),
     (3,False),
     (0,True),
@@ -128,7 +128,7 @@ def get_max(numbers):
             max_num = num
     return max_num
 
-@py_test.mark.parametrize("numbers, result", [
+@pytest.mark.parametrize("numbers, result", [
     ([1,2,3], 3),
     ([-5,-2,-10], -2),
     ([42], 42),
@@ -142,7 +142,7 @@ def test_max(numbers, result):
 def get_length(text):
     return len(text)
 
-@py_test.mark.parametrize("text, result", [
+@pytest.mark.parametrize("text, result", [
     ('python',6),
     ('',0),
     ('hello',5),
